@@ -70,18 +70,18 @@ export default function Footer() {
             <h4 className="text-slate-900 dark:text-white text-xs font-bold uppercase tracking-wider mb-1">
               Navegação Rápida
             </h4>
-            <Link href="/" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-              Página Institucional
-            </Link>
-            <Link href="/minhas-compras" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <a href="https://bolinha-da-sorte-1.onrender.com" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+              Acessar Site de Campanhas
+            </a>
+            <a href="https://bolinha-da-sorte-1.onrender.com/minhas-compras" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
               Consultar Minhas Compras
-            </Link>
-            <Link href="/ganhadores" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            </a>
+            <a href="https://bolinha-da-sorte-1.onrender.com/ganhadores" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
               Galeria de Ganhadores
-            </Link>
-            <Link href="/ajuda" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            </a>
+            <a href="https://bolinha-da-sorte-1.onrender.com/ajuda" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
               Dúvidas Frequentes (FAQ)
-            </Link>
+            </a>
           </div>
 
           {/* Contact / Help */}

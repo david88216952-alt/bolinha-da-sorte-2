@@ -24,6 +24,8 @@ import {
 import { QRCodeSVG } from "qrcode.react";
 import { OFFICIAL_PIX_KEY_DISPLAY } from "@/lib/pix-emv";
 
+const MAIN_SITE_URL = "https://bolinha-da-sorte-1.onrender.com";
+
 interface CampaignItem {
   id: string;
   title: string;
@@ -160,7 +162,7 @@ export default function EditorialLandingPage() {
             className="flex flex-wrap items-center justify-center gap-3 pt-2"
           >
             <a
-              href="#campanhas"
+              href={MAIN_SITE_URL}
               className="px-7 py-3.5 rounded-full bg-[#10B981] hover:bg-[#0E7A3E] text-white font-extrabold text-sm sm:text-base transition-all shadow-md hover:shadow-lg shadow-emerald-500/20 active:scale-95 inline-flex items-center gap-2"
             >
               <span>Ver Campanhas Abertas</span>
@@ -185,11 +187,14 @@ export default function EditorialLandingPage() {
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
                 {/* Imagem do Prêmio */}
-                <div className="lg:col-span-7 relative aspect-[16/10] sm:aspect-[16/9] bg-neutral-900 overflow-hidden">
+                <a
+                  href={`${MAIN_SITE_URL}/campanha/${heroCampaign.id}`}
+                  className="lg:col-span-7 relative aspect-[16/10] sm:aspect-[16/9] bg-neutral-900 overflow-hidden block group"
+                >
                   <img
                     src={heroCampaign.coverImageUrl || "/images/logo-bs.png"}
                     alt={heroCampaign.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4">
                     <span className="px-3.5 py-1.5 rounded-full bg-amber-400 text-neutral-950 text-xs font-black uppercase tracking-wider shadow-md flex items-center gap-1.5">
@@ -197,7 +202,7 @@ export default function EditorialLandingPage() {
                       Prêmio em Destaque
                     </span>
                   </div>
-                </div>
+                </a>
 
                 {/* Conteúdo Institucional do Prêmio */}
                 <div className="lg:col-span-5 p-6 sm:p-8 space-y-4 flex flex-col justify-between">
@@ -229,14 +234,14 @@ export default function EditorialLandingPage() {
                     </div>
                   </div>
 
-                  {/* Botão Pílula Limpo para a Página de Compra */}
-                  <Link
-                    href={`/campanha/${heroCampaign.id}`}
+                  {/* Botão Pílula Limpo direto para o Site Oficial */}
+                  <a
+                    href={`${MAIN_SITE_URL}/campanha/${heroCampaign.id}`}
                     className="w-full py-3.5 px-6 rounded-full bg-[#10B981] hover:bg-[#0E7A3E] text-white font-extrabold text-sm sm:text-base text-center transition-all shadow-md hover:shadow-lg active:scale-98 inline-flex items-center justify-center gap-2"
                   >
                     <span>Participar Desta Edição</span>
                     <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </motion.div>
@@ -497,7 +502,10 @@ export default function EditorialLandingPage() {
                     key={camp.id}
                     className="flex flex-col rounded-3xl overflow-hidden bg-[#F5F5F7] dark:bg-[#16181D] border border-slate-200/90 dark:border-neutral-800 shadow-sm hover:shadow-xl transition-all duration-300 group"
                   >
-                    <div className="relative aspect-[16/10] bg-neutral-900 overflow-hidden">
+                    <a
+                      href={`${MAIN_SITE_URL}/campanha/${camp.id}`}
+                      className="relative aspect-[16/10] bg-neutral-900 overflow-hidden block"
+                    >
                       <img
                         src={camp.coverImageUrl || "/images/logo-bs.png"}
                         alt={camp.title}
@@ -519,7 +527,7 @@ export default function EditorialLandingPage() {
                       <div className="absolute bottom-4 right-4 px-3.5 py-1 rounded-full bg-black/85 backdrop-blur-md text-white text-xs font-black shadow-md">
                         R$ {camp.ticketPrice.toFixed(2).replace(".", ",")} / cota
                       </div>
-                    </div>
+                    </a>
 
                     <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
                       <div className="space-y-2">
@@ -541,13 +549,13 @@ export default function EditorialLandingPage() {
                       </div>
 
                       <div className="pt-2">
-                        <Link
-                          href={`/campanha/${camp.id}`}
+                        <a
+                          href={`${MAIN_SITE_URL}/campanha/${camp.id}`}
                           className="w-full py-3.5 px-5 rounded-full bg-[#1D1D1F] hover:bg-black dark:bg-white dark:hover:bg-slate-200 text-white dark:text-[#1D1D1F] font-extrabold text-xs text-center transition-all shadow-sm active:scale-98 flex items-center justify-center gap-2"
                         >
                           <span>{isCompleted ? "Ver Resultado do Sorteio" : "Participar Desta Ação"}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
+                        </a>
                       </div>
                     </div>
                   </article>
@@ -579,13 +587,13 @@ export default function EditorialLandingPage() {
               </p>
             </div>
 
-            <Link
-              href="/ganhadores"
+            <a
+              href={`${MAIN_SITE_URL}/ganhadores`}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-[#10B981] hover:underline self-start sm:self-auto"
             >
               <span>Ver todos os resultados oficiais</span>
               <ChevronRight className="w-4 h-4" />
-            </Link>
+            </a>
           </div>
 
           {winners.length === 0 ? (
@@ -702,7 +710,7 @@ export default function EditorialLandingPage() {
           {/* CTA Final Institucional */}
           <div className="pt-8 text-center">
             <a
-              href="#campanhas"
+              href={MAIN_SITE_URL}
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#10B981] hover:bg-[#0E7A3E] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/20 active:scale-95 transition-all"
             >
               <span>Explorar Campanhas Disponíveis</span>
