@@ -70,17 +70,20 @@ export default function Footer() {
             <h4 className="text-slate-900 dark:text-white text-xs font-bold uppercase tracking-wider mb-1">
               Navegação Rápida
             </h4>
-            <a href="https://bolinha-da-sorte-1.onrender.com" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-              Acessar Site de Campanhas
+            <a href="#campanhas" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+              Campanhas em Destaque
             </a>
-            <a href="https://bolinha-da-sorte-1.onrender.com/minhas-compras" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-              Consultar Minhas Compras
+            <a href="#como-funciona" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+              Como Funciona
             </a>
-            <a href="https://bolinha-da-sorte-1.onrender.com/ganhadores" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <a href="#ganhadores" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
               Galeria de Ganhadores
             </a>
-            <a href="https://bolinha-da-sorte-1.onrender.com/ajuda" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <a href="#duvidas" className="text-xs text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors">
               Dúvidas Frequentes (FAQ)
+            </a>
+            <a href="https://bolinha-da-sorte-1.onrender.com" className="text-xs font-bold text-[#10B981] hover:underline transition-colors pt-1">
+              Acessar Site →
             </a>
           </div>
 

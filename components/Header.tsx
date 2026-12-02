@@ -8,7 +8,6 @@ import {
   Home,
   Flame,
   ArrowRight,
-  ExternalLink,
 } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 
@@ -17,21 +16,21 @@ const MAIN_SITE_URL = "https://bolinha-da-sorte-1.onrender.com";
 export default function Header() {
   const pathname = usePathname();
 
-  // Links de navegação da Landing Page (sem login)
+  // Todos os links do menu navegam apenas dentro da própria Landing Page
   const desktopNavLinks = [
-    { href: "/", label: "Início", external: false },
-    { href: MAIN_SITE_URL, label: "Campanhas", external: true },
-    { href: pathname === "/" ? "#como-funciona" : "/#como-funciona", label: "Como Funciona", external: false },
-    { href: `${MAIN_SITE_URL}/ganhadores`, label: "Ganhadores", external: true },
-    { href: pathname === "/" ? "#duvidas" : "/#duvidas", label: "Dúvidas", external: false },
+    { href: "/", label: "Início" },
+    { href: pathname === "/" ? "#campanhas" : "/#campanhas", label: "Campanhas" },
+    { href: pathname === "/" ? "#como-funciona" : "/#como-funciona", label: "Como Funciona" },
+    { href: pathname === "/" ? "#ganhadores" : "/#ganhadores", label: "Ganhadores" },
+    { href: pathname === "/" ? "#duvidas" : "/#duvidas", label: "Dúvidas" },
   ];
 
-  // 4 Links rápidos na linha secundária mobile (< 640px)
+  // 4 Links rápidos na linha secundária mobile (< 640px) — todos na Landing Page
   const mobileNavLinks = [
-    { href: "/", label: "Início", icon: Home, external: false },
-    { href: MAIN_SITE_URL, label: "Campanhas", icon: Flame, external: true },
-    { href: `${MAIN_SITE_URL}/ganhadores`, label: "Ganhadores", icon: Trophy, external: true },
-    { href: pathname === "/" ? "#duvidas" : "/#duvidas", label: "Dúvidas", icon: HelpCircle, external: false },
+    { href: "/", label: "Início", icon: Home },
+    { href: pathname === "/" ? "#campanhas" : "/#campanhas", label: "Campanhas", icon: Flame },
+    { href: pathname === "/" ? "#ganhadores" : "/#ganhadores", label: "Ganhadores", icon: Trophy },
+    { href: pathname === "/" ? "#duvidas" : "/#duvidas", label: "Dúvidas", icon: HelpCircle },
   ];
 
   return (
@@ -45,18 +44,7 @@ export default function Header() {
           {/* 2. Menu Desktop e Tablet (>= 640px) */}
           <nav className="hidden sm:flex items-center gap-1 sm:gap-2 md:gap-4">
             {desktopNavLinks.map((link) => {
-              const active = !link.external && pathname === link.href;
-              if (link.external) {
-                return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className="text-xs md:text-sm font-medium transition-colors px-2.5 py-1.5 rounded-full text-neutral-300 hover:text-white"
-                  >
-                    {link.label}
-                  </a>
-                );
-              }
+              const active = pathname === link.href;
               return (
                 <Link
                   key={link.label}
@@ -73,7 +61,7 @@ export default function Header() {
             })}
           </nav>
 
-          {/* 3. Ação à Direita: Botão Pílula Direto para o Site Oficial (Sem Login) */}
+          {/* 3. Único botão que abre o Site Oficial */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <a
               href={MAIN_SITE_URL}
@@ -86,24 +74,12 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Linha Secundária Mobile (< 640px): 4 Links Visíveis sem cortes */}
+      {/* Linha Secundária Mobile (< 640px): 4 Links Visíveis na Landing Page */}
       <div className="sm:hidden w-full bg-[#000000]/95 backdrop-blur-md border-b border-neutral-800/80 px-2 py-1.5">
         <div className="grid grid-cols-4 text-center">
           {mobileNavLinks.map((link) => {
-            const active = !link.external && pathname === link.href;
+            const active = pathname === link.href;
             const Icon = link.icon;
-            if (link.external) {
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-bold transition-colors text-neutral-400 hover:text-white"
-                >
-                  <Icon className="w-3.5 h-3.5 mb-0.5" />
-                  <span>{link.label}</span>
-                </a>
-              );
-            }
             return (
               <Link
                 key={link.label}
